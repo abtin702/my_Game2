@@ -221,10 +221,12 @@ func _draw() -> void:
 		var s := scale_at(z)
 		var p := project_lane(float(jelly["lane"]), z)
 		var visible_scale := s * lerpf(1.0, 1.65, clampf(z/2400, 0, 1))
-		p.y -= (25+sin(elapsed*3+float(jelly["t"]))*5)*s
-		draw_set_transform(p+Vector2(0, 24*s), 0, Vector2(1, 0.3))
-		draw_circle(Vector2.ZERO, 34*s, Color(0.95, 0.75, 0.45, 0.45), true, -1, true)
+		p.y -= (26+sin(elapsed*4.2+float(jelly["t"]))*6)*s
+		draw_set_transform(p+Vector2(0, 26*s), 0, Vector2(1, 0.30))
+		draw_circle(Vector2.ZERO, 36*s, Color("#ffd859", 0.36), true, -1, true)
+		draw_arc(Vector2.ZERO, 40*s*(0.92+0.12*sin(elapsed*8.0)), 0, TAU, 20, Color("#fff3a6", 0.72), maxf(1.5, 3.0*s), true)
 		draw_set_transform(Vector2.ZERO)
+		draw_circle(p-Vector2(0, 10*s), 26*visible_scale, Color("#ff9bd2", 0.22), true, -1, true)
 		draw_texture_rect(JELLY, Rect2(p+Vector2(-29,-47)*visible_scale, Vector2(58,69)*visible_scale), false)
 	if finish_time >= 0:
 		var z := distance_at(finish_time)-distance
@@ -233,12 +235,13 @@ func _draw() -> void:
 		draw_texture_rect(PATRICK, Rect2(p+Vector2(-50,-115)*s, Vector2(100,115)*s), false)
 	draw_hero()
 	if shocked:
-		draw_rect(Rect2(0, 0, 960, 540), Color(0.77, 0.82, 1, 0.18+0.12*absf(sin(shock_time*30))))
+		draw_rect(Rect2(0, 0, 960, 540), Color(0.80, 0.72, 1.0, 0.20+0.14*absf(sin(shock_time*32))))
 
 func draw_trail() -> void:
-	draw_trail_layer(-0.88, 2.88, Color("#699b74"))
-	draw_trail_layer(-0.73, 2.73, Color("#a6ae82"))
-	draw_trail_layer(-0.61, 2.61, Color("#94a87a"))
+	draw_trail_layer(-0.92, 2.92, Color("#2f7a4d"))
+	draw_trail_layer(-0.84, 2.84, Color("#4db86a"))
+	draw_trail_layer(-0.71, 2.71, Color("#e8d392"))
+	draw_trail_layer(-0.61, 2.61, Color("#b9d47d"))
 	var offset := fmod(distance, 110.0)
 	var marks := PackedVector2Array()
 	for i in range(16, -1, -1):
@@ -251,7 +254,7 @@ func draw_trail() -> void:
 			var s := scale_at(z)
 			marks.append(p)
 			marks.append(p+Vector2(5+n*10, -2)*s)
-	if marks.size() > 0: draw_multiline(marks, Color("#809968"), 2, true)
+	if marks.size() > 0: draw_multiline(marks, Color("#8aad5f"), 2.2, true)
 
 func draw_trail_layer(left: float, right: float, color: Color) -> void:
 	var points := PackedVector2Array()
@@ -264,13 +267,18 @@ func draw_trail_layer(left: float, right: float, color: Color) -> void:
 	draw_colored_polygon(points, color)
 
 func draw_hazard(p: Vector2, s: float, kind: int, lead: float) -> void:
+	var urgency := 1.0 - clampf(lead / 0.95, 0.0, 1.0)
+	var ring_col := Color("#ffd859").lerp(Color("#ff5b5b"), urgency)
 	draw_set_transform(p, 0, Vector2(1, 0.28))
-	draw_circle(Vector2.ZERO, 38*s, Color(0.16, 0.27, 0.25, 0.65), true, -1, true)
+	draw_circle(Vector2.ZERO, 40*s, Color(0.10, 0.22, 0.18, 0.62), true, -1, true)
+	if not low_quality:
+		draw_arc(Vector2.ZERO, 44*s*(0.90+0.15*sin(elapsed*16.0)), 0, TAU, 22, Color(ring_col.r, ring_col.g, ring_col.b, 0.72), maxf(1.8, 4.2*s), true)
 	draw_set_transform(Vector2.ZERO)
 	if kind == 2:
-		p.y -= (24+sin(elapsed*5)*5)*s
-		draw_set_transform(p, 0, Vector2(1, 0.6))
-		draw_circle(Vector2.ZERO, 34*s, Color(0.75, 0.67, 1, 0.12), true, -1, true)
+		p.y -= (24+sin(elapsed*6)*6)*s
+		draw_set_transform(p, 0, Vector2(1, 0.65))
+		draw_circle(Vector2.ZERO, 38*s, Color("#b98cff", 0.26), true, -1, true)
+		draw_arc(Vector2.ZERO, 36*s*(0.92+0.14*sin(elapsed*18.0)), 0, TAU, 20, Color("#fff28c", 0.55), maxf(1.5, 2.8*s), true)
 		draw_set_transform(Vector2.ZERO)
 		draw_texture_rect(ELECTRIC, Rect2(p+Vector2(-30,-48)*s, Vector2(60,70)*s), false)
 	else:
@@ -283,13 +291,27 @@ func draw_hazard(p: Vector2, s: float, kind: int, lead: float) -> void:
 
 func draw_hero() -> void:
 	var p := Vector2(480+(lane_visual-1)*210, 487)
-	var bob := absf(sin(elapsed*15))*3 if not shocked else 0.0
-	var tilt := sin(shock_time*48)*0.12 if shocked else (lane_visual-float(lane))*0.09
-	draw_set_transform(p+Vector2(0,-bob), tilt)
-	draw_texture_rect(HERO, Rect2(-53,-139,106,139), false, Color("#a3a9c5") if shocked else Color.WHITE)
+	# Grounded contact shadow beneath SpongeBob.
+	draw_set_transform(Vector2(p.x, 492), 0, Vector2(1.0, 0.24))
+	draw_circle(Vector2.ZERO, 44.0, Color(0.06, 0.18, 0.12, 0.42), true, -1, true)
+	draw_set_transform(Vector2.ZERO)
+	# Energetic meadow foot puffs behind SpongeBob.
+	if not low_quality and not shocked:
+		for k in range(2):
+			var t := fmod(elapsed * 3.8 + float(k) * 0.5, 1.0)
+			var bx := p.x + (-18.0 if k == 0 else 18.0)
+			var by := 486.0 + t * 18.0
+			draw_circle(Vector2(bx, by), lerpf(4.0, 9.0, t), Color(0.95, 0.98, 0.85, (1.0 - t) * 0.42), true, -1, true)
+	var bob := absf(sin(elapsed*15.5))*7.0 if not shocked else 0.0
+	var steer_amt := clampf(absf(lane_visual - float(lane)), 0.0, 1.0)
+	var tilt := sin(shock_time*48)*0.16 if shocked else clampf((lane_visual-float(lane))*0.13, -0.14, 0.14)
+	var sx := 1.0 + steer_amt * 0.07 if not shocked else 1.0 + sin(shock_time*42)*0.05
+	var sy := 1.0 - steer_amt * 0.06 if not shocked else 1.0 - sin(shock_time*42)*0.05
+	draw_set_transform(p+Vector2(0,-bob), tilt, Vector2(sx, sy))
+	draw_texture_rect(HERO, Rect2(-52,-142,104,142), false, Color("#c7c9f5") if shocked else Color.WHITE)
 	draw_set_transform(Vector2.ZERO)
 	if shocked:
-		for i in range(5):
-			var a := shock_time*18+i*TAU/5
-			var q := p+Vector2(cos(a)*45, -65+sin(a)*57)
-			draw_line(q, q+Vector2(7,-9), Color("#ffe39b"), 3, true)
+		for i in range(6):
+			var a := shock_time*18+i*TAU/6
+			var q := p+Vector2(cos(a)*48, -68+sin(a)*60)
+			draw_line(q, q+Vector2(9,-11), Color("#ffe96b"), 3.5, true)

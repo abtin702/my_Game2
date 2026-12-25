@@ -277,7 +277,7 @@ func draw_city() -> void:
 		for l in [0.5, 1.5]:
 			lines.append(project_lane(l, z))
 			lines.append(project_lane(l, z+58))
-	if lines.size() > 0: draw_multiline(lines, Color("#dbd3ad"), 3, false)
+	if lines.size() > 0: draw_multiline(lines, Color("#fff3cf"), 3.2, false)
 	if not low_quality:
 		var grain := PackedVector2Array()
 		var grain_cell := floori(distance/100)
@@ -314,8 +314,12 @@ func draw_obstacle(l: float, z: float, kind: int, lead: float, warning: float, f
 	if kind == 3:
 		draw_texture_rect(GUM, Rect2(p+Vector2(-54,-18)*s, Vector2(108,36)*s), false)
 		return
+	var urgency := 1.0 - clampf(lead / maxf(warning, 0.01), 0.0, 1.0)
+	var ring_col := Color("#ffd859").lerp(Color("#ff5b5b"), urgency)
 	draw_set_transform(p, 0, Vector2(1, 0.28))
-	draw_circle(Vector2.ZERO, (62 if kind == 1 else 40)*s, Color(0.15,0.20,0.19,0.6), true, -1, true)
+	draw_circle(Vector2.ZERO, (64 if kind == 1 else 42)*s, Color(0.08, 0.14, 0.16, 0.62), true, -1, true)
+	if not low_quality:
+		draw_arc(Vector2.ZERO, (68 if kind == 1 else 46)*s*(0.90+0.14*sin(elapsed*17.0)), 0, TAU, 22, Color(ring_col.r, ring_col.g, ring_col.b, 0.72), maxf(1.8, 4.2*s), true)
 	draw_set_transform(Vector2.ZERO)
 	if kind == 0:
 		draw_set_transform(p-Vector2(0, 32*s), (warning-lead)*4)
@@ -330,10 +334,22 @@ func draw_obstacle(l: float, z: float, kind: int, lead: float, warning: float, f
 		draw_texture_rect(CARS[posmod(from, 3)], Rect2(p+Vector2(-80,-75)*s, Vector2(160,90)*s), false)
 
 func draw_actor(p: Vector2) -> void:
-	var bob := absf(sin(elapsed*17))*2 if not crashing else 0.0
-	var tilt := (lane_visual-float(lane))*0.08 if not crashing else crash_time*3
-	draw_set_transform(p+Vector2(0,-bob), tilt)
-	draw_texture_rect(HERO, Rect2(-29,-73,58,73), false)
+	# Grounded contact shadow beneath Plankton.
+	draw_set_transform(Vector2(p.x, p.y + 4), 0, Vector2(1.0, 0.28))
+	draw_circle(Vector2.ZERO, 24.0, Color(0.05, 0.14, 0.16, 0.45), true, -1, true)
+	draw_set_transform(Vector2.ZERO)
+	# High-speed comic dash puffs behind Plankton.
+	if not low_quality and not crashing:
+		for k in range(2):
+			var t := fmod(elapsed * 4.5 + float(k) * 0.5, 1.0)
+			draw_circle(Vector2(p.x + (-10.0 if k == 0 else 10.0), p.y + t * 14.0), lerpf(3.0, 7.5, t), Color(0.92, 0.99, 0.96, (1.0 - t) * 0.48), true, -1, true)
+	var bob := absf(sin(elapsed*19.0))*5.5 if not crashing else 0.0
+	var steer_amt := clampf(absf(lane_visual - float(lane)), 0.0, 1.0)
+	var tilt := clampf((lane_visual-float(lane))*0.16, -0.18, 0.18) if not crashing else crash_time*3.2
+	var sx := 1.0 + steer_amt * 0.09 if not crashing else 1.0
+	var sy := 1.0 - steer_amt * 0.08 if not crashing else 1.0
+	draw_set_transform(p+Vector2(0,-bob), tilt, Vector2(sx, sy))
+	draw_texture_rect(HERO, Rect2(-29,-74,58,74), false)
 	if not crashing:
 		draw_texture_rect(SCROLL, Rect2(12,-43,26,32), false)
 	draw_set_transform(Vector2.ZERO)
@@ -353,10 +369,16 @@ func draw_explosion() -> void:
 		var flash := PackedVector2Array()
 		for i in range(32):
 			var a := i*TAU/32
-			var r := (100 if i%2 == 0 else 58)*burst
+			var r := (124 if i%2 == 0 else 66)*burst
 			flash.append(Vector2(480+cos(a)*r, 255+sin(a)*r*0.78))
-		draw_colored_polygon(flash, Color("#e7a460"))
-		draw_circle(Vector2(480, 255), 43*burst, Color("#f3cf83"), true, -1, true)
+		draw_colored_polygon(flash, Color("#ff6a3d"))
+		var inner_flash := PackedVector2Array()
+		for i in range(24):
+			var a := i*TAU/24
+			var r := (84 if i%2 == 0 else 48)*burst
+			inner_flash.append(Vector2(480+cos(a)*r, 255+sin(a)*r*0.78))
+		draw_colored_polygon(inner_flash, Color("#ffd859"))
+		draw_circle(Vector2(480, 255), 42*burst, Color("#fff8cc"), true, -1, true)
 		for i in range(26):
 			var a := i*TAU/26
 			var r := (35+(i*37)%120)*burst

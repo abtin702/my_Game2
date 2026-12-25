@@ -293,17 +293,24 @@ func draw_floor() -> void:
 				var l := left+0.10+n*0.29
 				grain.append(project_lane(l, z+45))
 				grain.append(project_lane(l+0.02, z+135+n*55))
-	if seams.size() > 0: draw_multiline(seams, Color("#877257"), 1.5, true)
-	if grain.size() > 0: draw_multiline(grain, Color(0.69,0.59,0.43,0.45), 1.5, true)
-	draw_line(project_lane(-0.75, 3300), project_lane(-0.75, 0), Color("#c2a77a"), 3, true)
-	draw_line(project_lane(2.75, 3300), project_lane(2.75, 0), Color("#c2a77a"), 3, true)
+	if seams.size() > 0: draw_multiline(seams, Color("#244c42"), 2.0, true)
+	if grain.size() > 0: draw_multiline(grain, Color(0.55, 0.86, 0.76, 0.28), 1.6, true)
+	draw_line(project_lane(-0.75, 3300), project_lane(-0.75, 0), Color("#f2d28a"), 3.6, true)
+	draw_line(project_lane(2.75, 3300), project_lane(2.75, 0), Color("#f2d28a"), 3.6, true)
 
 func draw_hazard(p: Vector2, s: float, kind: int, lead: float) -> void:
 	if kind == 1:
+		draw_set_transform(p, 0, Vector2(1, 0.30))
+		draw_circle(Vector2.ZERO, 48*s, Color(1.0, 0.45, 0.35, 0.22), true, -1, true)
+		draw_set_transform(Vector2.ZERO)
 		draw_texture_rect(SAUCE, Rect2(p+Vector2(-50,-18)*s, Vector2(100,33)*s), false)
 	else:
+		var urgency := 1.0 - clampf(lead / 0.95, 0.0, 1.0)
+		var ring_col := Color("#ffd859").lerp(Color("#ff5b5b"), urgency)
 		draw_set_transform(p, 0, Vector2(1, 0.27))
-		draw_circle(Vector2.ZERO, 42*s, Color(0.22,0.22,0.18,0.55), true, -1, true)
+		draw_circle(Vector2.ZERO, 44*s, Color(0.08, 0.16, 0.13, 0.62), true, -1, true)
+		if not low_quality:
+			draw_arc(Vector2.ZERO, 48*s*(0.90+0.14*sin(elapsed*16.0)), 0, TAU, 22, Color(ring_col.r, ring_col.g, ring_col.b, 0.72), maxf(1.8, 4.2*s), true)
 		draw_set_transform(Vector2.ZERO)
 		var rise := clampf((0.62-lead)/0.42, 0, 1)
 		if rise <= 0: return
@@ -313,16 +320,23 @@ func draw_hazard(p: Vector2, s: float, kind: int, lead: float) -> void:
 
 func draw_hero() -> void:
 	var p := Vector2(480+(lane_visual-1)*210, 487)
-	var bob := absf(sin(elapsed*15))*3 if not slipping else 0.0
-	var tilt := (lane_visual-float(lane))*0.09
+	# Grounded contact shadow beneath SpongeBob.
+	draw_set_transform(Vector2(p.x, 492), 0, Vector2(1.0, 0.24))
+	draw_circle(Vector2.ZERO, 46.0, Color(0.05, 0.14, 0.12, 0.44), true, -1, true)
+	draw_set_transform(Vector2.ZERO)
+	var bob := absf(sin(elapsed*16.0))*6.5 if not slipping else 0.0
+	var steer_amt := clampf(absf(lane_visual - float(lane)), 0.0, 1.0)
+	var tilt := clampf((lane_visual-float(lane))*0.13, -0.14, 0.14)
 	if slipping:
-		tilt = sin(slip_time*13)*0.5+slip_time*1.6 if crash_kind == 1 else sin(slip_time*20)*0.4
-	draw_set_transform(p+Vector2(0,-bob), tilt)
-	draw_texture_rect(HERO, Rect2(-53,-139,106,139), false)
+		tilt = sin(slip_time*13)*0.55+slip_time*1.8 if crash_kind == 1 else sin(slip_time*22)*0.45
+	var sx := 1.0 + steer_amt * 0.07 if not slipping else 1.0
+	var sy := 1.0 - steer_amt * 0.06 if not slipping else 1.0
+	draw_set_transform(p+Vector2(0,-bob), tilt, Vector2(sx, sy))
+	draw_texture_rect(HERO, Rect2(-52,-142,104,142), false)
 	if served_count() < TOTAL:
-		draw_texture_rect(TRAY, Rect2(10,-91,85,47), false)
+		draw_texture_rect(TRAY, Rect2(10,-93,86,48), false)
 	draw_set_transform(Vector2.ZERO)
 	if serve_flash > 0 and last_customer >= 0:
 		var customer: Dictionary = customers[last_customer]
 		var flash_pos := project_lane(float(customer["lane"]), 0)
-		draw_arc(flash_pos-Vector2(0, 40), 30+(0.6-serve_flash)*45, 0, TAU, 24, Color(1,0.82,0.48,serve_flash), 3, true)
+		draw_arc(flash_pos-Vector2(0, 40), 30+(0.6-serve_flash)*55, 0, TAU, 24, Color(1.0, 0.88, 0.35, serve_flash), 4.5, true)
