@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="170" height="230" viewBox="0 0 170 230">
+  <defs>
+    <linearGradient id="skin" x1="0" y1="0" x2=".8" y2="1"><stop stop-color="#9fd6b4"/><stop offset="1" stop-color="#4f9e8e"/></linearGradient>
+    <linearGradient id="shirt" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#4a8cc4"/><stop offset="1" stop-color="#2f6396"/></linearGradient>
+  </defs>
+  <ellipse cx="85" cy="221" rx="52" ry="7" fill="#22384a" opacity=".33"/>
+  <!-- legs -->
+  <path d="M58 166 L54 204 H80 L82 166 Z" fill="#2b4460" stroke="#1c2f44" stroke-width="4"/>
+  <path d="M112 166 L116 204 H90 L88 166 Z" fill="#2b4460" stroke="#1c2f44" stroke-width="4"/>
+  <path d="M50 202 Q67 196 82 202 L84 216 Q66 222 48 216 Z" fill="#1b2a3a" stroke="#111c28" stroke-width="3.5"/>
+  <path d="M88 202 Q104 196 120 202 L122 216 Q104 222 86 216 Z" fill="#1b2a3a" stroke="#111c28" stroke-width="3.5"/>
+  <!-- dorsal fin -->
+  <path d="M112 34 Q132 22 137 40 Q130 52 114 52 Z" fill="#4f9e8e" stroke="#2f6a60" stroke-width="3.5"/>
+  <!-- torso -->
+  <path d="M50 98 Q85 84 120 98 L126 172 Q85 186 44 172 Z" fill="url(#shirt)" stroke="#22486a" stroke-width="4"/>
+  <path d="M44 160 Q85 174 126 160 L126 176 Q85 190 44 176 Z" fill="#23374d" stroke="#172737" stroke-width="3.5"/>
+  <rect x="78" y="163" width="14" height="14" rx="2" fill="#e2bb70" stroke="#9c7a3c" stroke-width="2"/>
+  <circle cx="85" cy="112" r="3.4" fill="#1d3a56"/><circle cx="85" cy="128" r="3.4" fill="#1d3a56"/><circle cx="85" cy="144" r="3.4" fill="#1d3a56"/>
+  <path d="M50 100 L66 94 L70 106 L56 112 Z" fill="#23486e"/>
+  <path d="M120 100 L104 94 L100 106 L114 112 Z" fill="#23486e"/>
+  <path d="M85 104 L91 114 103 116 94 124 96 136 85 130 74 136 76 124 67 116 79 114 Z" fill="#e6c070" stroke="#9c7a3c" stroke-width="2.2"/>
+  <!-- arms -->
+  <path d="M56 106 Q40 130 42 160" fill="none" stroke="#22486a" stroke-width="19" stroke-linecap="round"/>
+  <path d="M56 106 Q40 130 42 160" fill="none" stroke="#3f7fb5" stroke-width="12" stroke-linecap="round"/>
+  <path d="M114 106 Q130 130 128 160" fill="none" stroke="#22486a" stroke-width="19" stroke-linecap="round"/>
+  <path d="M114 106 Q130 130 128 160" fill="none" stroke="#3f7fb5" stroke-width="12" stroke-linecap="round"/>
+  <ellipse cx="42" cy="168" rx="10" ry="9" fill="#9fd6b4" stroke="#2f6a60" stroke-width="3.5"/>
+  <ellipse cx="128" cy="168" rx="10" ry="9" fill="#9fd6b4" stroke="#2f6a60" stroke-width="3.5"/>
+  <!-- head -->
+  <ellipse cx="85" cy="62" rx="41" ry="35" fill="url(#skin)" stroke="#2f6a60" stroke-width="4"/>
+  <g fill="#fefdf7" stroke="#25483f" stroke-width="3">
+    <ellipse cx="70" cy="58" rx="12" ry="15"/><ellipse cx="100" cy="58" rx="12" ry="15"/>
+  </g>
+  <circle cx="73" cy="61" r="5.5" fill="#1c1d1a"/><circle cx="97" cy="61" r="5.5" fill="#1c1d1a"/>
+  <circle cx="75" cy="58" r="2" fill="#ffffff"/><circle cx="99" cy="58" r="2" fill="#ffffff"/>
+  <!-- lips -->
+  <path d="M61 82 Q85 70 109 82 Q105 92 85 92 Q65 92 61 82 Z" fill="#e58f6e" stroke="#a3593c" stroke-width="3"/>
+  <path d="M68 89 Q85 97 102 89 Q98 102 85 102 Q72 102 68 89 Z" fill="#d97c5e" stroke="#a3593c" stroke-width="3"/>
+  <!-- cap -->
+  <path d="M43 32 Q53 4 85 2 Q117 4 127 32 Z" fill="#2f6396" stroke="#1d3f60" stroke-width="4"/>
+  <path d="M43 30 Q85 42 127 30 L126 42 Q85 54 44 42 Z" fill="#23486e" stroke="#172f48" stroke-width="3.5"/>
+  <path d="M47 44 Q85 56 123 44 L121 52 Q85 65 49 52 Z" fill="#16324b"/>
+  <path d="M85 12 L90 20 99 21 92 28 94 37 85 32 76 37 78 28 71 21 80 20 Z" fill="#e6c070" stroke="#9c7a3c" stroke-width="2.2"/>
+</svg>

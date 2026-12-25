@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="290" viewBox="0 0 420 290">
+<defs><linearGradient id="wood" x2=".8" y2="1"><stop stop-color="#c58b58"/><stop offset="1" stop-color="#81513a"/></linearGradient></defs>
+<ellipse cx="210" cy="273" rx="185" ry="10" fill="#344743" opacity=".35"/>
+<path d="M22 128Q198 163 398 119L373 239Q215 283 50 244Z" fill="url(#wood)" stroke="#694737" stroke-width="6"/>
+<path d="M13 120Q203 151 405 112L398 131Q208 173 21 140Z M48 230Q209 264 376 227L373 245Q210 285 51 249Z" fill="#8d5940" stroke="#674332" stroke-width="4"/>
+<path d="M47 121V61L213 28 359 63V124Q209 148 47 121Z" fill="#a7b6a4" stroke="#6b5945" stroke-width="5"/>
+<path d="M34 65L213 22 372 65 355 78 212 43 48 80Z" fill="#82543d" stroke="#654532" stroke-width="5"/>
+<g fill="#6d9c9b" stroke="#685544" stroke-width="5"><circle cx="81" cy="96" r="15"/><circle cx="131" cy="89" r="15"/><circle cx="293" cy="88" r="15"/><circle cx="341" cy="96" r="15"/></g>
+<path d="M180 126V88Q212 64 244 88V127Z" fill="#78928d" stroke="#665641" stroke-width="5"/>
+<path d="M181 242V170Q211 152 243 169V242Z" fill="#574b3c" stroke="#6b4734" stroke-width="5"/>
+<path d="M129 144Q211 154 291 140L289 162Q210 179 131 166Z" fill="#e2bb75" stroke="#805438" stroke-width="4"/>
+</svg>

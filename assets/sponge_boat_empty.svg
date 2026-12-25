@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="270" viewBox="0 0 420 270">
+  <defs>
+    <linearGradient id="hull" x2="0.2" y2="1">
+      <stop stop-color="#f8a16b"/><stop offset=".5" stop-color="#db7046"/><stop offset="1" stop-color="#a94738"/>
+    </linearGradient>
+    <linearGradient id="deck" x2="0.6" y2="1">
+      <stop stop-color="#fff0af"/><stop offset=".6" stop-color="#edbc62"/><stop offset="1" stop-color="#d69345"/>
+    </linearGradient>
+    <linearGradient id="sponge">
+      <stop stop-color="#ffe681"/><stop offset=".68" stop-color="#edc652"/><stop offset="1" stop-color="#c59b3c"/>
+    </linearGradient>
+    <linearGradient id="glass" x2=".8" y2="1">
+      <stop stop-color="#dcf4df" stop-opacity=".85"/><stop offset="1" stop-color="#69b7bf" stop-opacity=".35"/>
+    </linearGradient>
+  </defs>
+  <ellipse cx="210" cy="248" rx="151" ry="15" fill="#263e4b" opacity=".27"/>
+  <path d="M37 157 Q52 111 210 66 Q367 111 383 157 L351 224 Q210 258 69 224Z" fill="#304653" stroke="#283e49" stroke-width="5"/>
+  <path d="M43 155 Q65 111 210 72 Q355 111 377 155 L344 215 Q210 245 76 215Z" fill="url(#hull)"/>
+  <path d="M48 151 Q76 112 210 78 Q344 112 372 151 Q210 199 48 151Z" fill="url(#deck)" stroke="#b87741" stroke-width="4"/>
+  <path d="M51 157 Q210 206 369 157" fill="none" stroke="#ffdf91" stroke-width="9"/>
+  <path d="M78 207 Q210 237 342 207" fill="none" stroke="#843e35" stroke-width="5"/>
+  <path d="M92 138 Q210 96 327 138 L318 151 Q210 126 102 151Z" fill="url(#glass)" stroke="#537d82" stroke-width="4"/>
+  <path d="M108 132 Q150 117 181 113" fill="none" stroke="#e4f2dc" stroke-width="4" stroke-linecap="round"/>
+  <g fill="#f7c781"><circle cx="84" cy="182" r="3"/><circle cx="335" cy="182" r="3"/></g>
+</svg>

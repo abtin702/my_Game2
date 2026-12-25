@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="350" viewBox="0 0 400 350">
+ <defs>
+  <linearGradient id="metal"><stop stop-color="#253f49"/><stop offset=".18" stop-color="#426674"/><stop offset=".43" stop-color="#668794"/><stop offset=".75" stop-color="#385762"/><stop offset="1" stop-color="#243e48"/></linearGradient>
+  <linearGradient id="fist" x2=".8" y2="1"><stop stop-color="#8c7cce"/><stop offset=".5" stop-color="#6653a8"/><stop offset="1" stop-color="#44367e"/></linearGradient>
+ </defs>
+ <ellipse cx="200" cy="334" rx="148" ry="11" fill="#263e3c" opacity=".35"/>
+ <path d="M56 153C13 47 93 37 200 39C307 37 387 47 344 153" fill="none" stroke="#293e49" stroke-width="15"/>
+ <path d="M56 153C13 47 93 37 200 39C307 37 387 47 344 153" fill="none" stroke="#66828c" stroke-width="7"/>
+ <path d="M48 139Q200 154 352 139L319 313Q201 343 81 313Z" fill="url(#metal)" stroke="#293e46" stroke-width="6"/>
+ <path d="M68 267Q200 295 332 267L327 284Q200 312 73 284Z M79 309Q200 335 321 309L319 320Q200 347 81 320Z" fill="#344f59" stroke="#293f48" stroke-width="3"/>
+ <path d="M39 124Q200 108 361 124L358 146Q201 164 42 146Z" fill="#3c5965" stroke="#263e49" stroke-width="5"/>
+ <path d="M44 124Q200 110 356 124" fill="none" stroke="#7895a0" stroke-width="5"/>
+ <g fill="#708b96" stroke="#344d59" stroke-width="3"><circle cx="55" cy="152" r="9"/><circle cx="345" cy="152" r="9"/></g>
+ <path d="M107 177Q200 187 293 177 M107 249Q200 265 293 249" fill="none" stroke="#708995" stroke-width="3"/>
+ <path d="M166 271Q200 265 234 271L232 319Q200 326 168 319Z" fill="#bc8750" stroke="#684b37" stroke-width="5"/>
+ <path d="M200 269V322" stroke="#775239" stroke-width="3"/><g fill="#604531"><circle cx="193" cy="298" r="3"/><circle cx="207" cy="298" r="3"/></g>
+ <!-- Gloved fist on the roof -->
+ <path d="M149 45Q137 30 147 17Q156 7 172 13Q177 3 191 6Q201 0 214 8Q231 2 242 15Q260 15 264 31L261 62Q247 83 221 86L169 81Q148 74 149 45Z" fill="url(#fist)" stroke="#44367e" stroke-width="5"/>
+ <path d="M172 15Q166 36 174 49 M191 9Q185 32 194 47 M214 10Q208 33 218 48 M240 17Q230 36 239 48 M149 52Q168 41 190 51L207 66Q194 77 179 69L162 63" fill="none" stroke="#50418e" stroke-width="5" stroke-linecap="round"/>
+</svg>

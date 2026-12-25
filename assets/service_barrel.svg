@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="140" height="170" viewBox="0 0 140 170">
+  <defs><linearGradient id="wood" x2="1" y2=".1"><stop stop-color="#79503a"/><stop offset=".27" stop-color="#c18a57"/><stop offset=".64" stop-color="#a56b43"/><stop offset="1" stop-color="#654737"/></linearGradient></defs>
+  <ellipse cx="70" cy="158" rx="62" ry="10" fill="#303e3b" opacity=".4"/>
+  <path d="M23 24 Q70 9 117 24 Q137 87 116 147 Q70 165 24 147 Q4 85 23 24Z" fill="url(#wood)" stroke="#664633" stroke-width="4"/>
+  <ellipse cx="70" cy="24" rx="47" ry="13" fill="#b78153" stroke="#684936" stroke-width="4"/>
+  <g fill="none" stroke="#75513a" stroke-width="3"><path d="M37 33 Q25 90 38 151 M53 36 Q46 91 54 155 M72 38 V156 M91 36 Q100 91 88 154 M106 32 Q121 89 104 151"/></g>
+  <path d="M17 51 Q69 67 123 51 L127 64 Q70 80 13 64Z M14 115 Q70 132 126 115 L122 128 Q69 145 18 128Z" fill="#596b69" stroke="#435754" stroke-width="3"/>
+  <path d="M22 56 Q70 70 119 56 M20 120 Q70 135 120 120" fill="none" stroke="#91a29a" stroke-width="3"/>
+</svg>

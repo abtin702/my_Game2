@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="560" viewBox="0 0 240 560">
+  <defs>
+    <linearGradient id="body">
+      <stop stop-color="#a8bfbb"/>
+      <stop offset=".18" stop-color="#f8f2d9"/>
+      <stop offset=".57" stop-color="#eee9d5"/>
+      <stop offset="1" stop-color="#8eaaa8"/>
+    </linearGradient>
+    <linearGradient id="red">
+      <stop stop-color="#a63b3b"/>
+      <stop offset=".25" stop-color="#e57260"/>
+      <stop offset=".62" stop-color="#cf5149"/>
+      <stop offset="1" stop-color="#91383b"/>
+    </linearGradient>
+    <linearGradient id="glass" x2=".8" y2="1">
+      <stop stop-color="#a3e4dd"/>
+      <stop offset=".5" stop-color="#438da5"/>
+      <stop offset="1" stop-color="#28536b"/>
+    </linearGradient>
+  </defs>
+  <ellipse cx="120" cy="541" rx="112" ry="17" fill="#326c70" opacity=".38"/>
+  <path d="M37 510 Q120 529 203 510 L197 128 Q120 144 43 128Z" fill="url(#body)" stroke="#668e91" stroke-width="3"/>
+  <path d="M40 190 Q120 207 200 190 L201 237 Q120 254 39 237Z" fill="url(#red)"/>
+  <path d="M39 305 Q120 322 201 305 L202 351 Q120 370 38 351Z" fill="url(#red)"/>
+  <path d="M37 421 Q120 439 203 421 L204 469 Q120 486 36 469Z" fill="url(#red)"/>
+  <path d="M50 145 L46 499" stroke="#fff9df" stroke-width="5" opacity=".5"/>
+  <path d="M32 510 Q120 529 208 510 L211 531 Q120 554 29 531Z" fill="#9eb4ad" stroke="#718f8b" stroke-width="3"/>
+  <path d="M36 519 Q120 538 204 519" fill="none" stroke="#e4dfc8" stroke-width="4"/>
+  <path d="M35 121 Q40 52 120 33 Q200 52 205 121Z" fill="url(#body)" stroke="#73969a" stroke-width="3"/>
+  <path d="M54 103 Q61 64 108 46" fill="none" stroke="#fff9df" stroke-width="6" stroke-linecap="round" opacity=".8"/>
+  <path d="M26 114 Q120 133 214 114 L215 137 Q120 159 25 137Z" fill="url(#red)" stroke="#963e3c" stroke-width="3"/>
+  <path d="M33 121 Q120 140 207 121" fill="none" stroke="#f08c76" stroke-width="4"/>
+  <path d="M116 33 L116 15 Q120 8 124 15 L124 33" fill="#d55c4d" stroke="#a64743" stroke-width="3"/>
+  <g stroke="#975344" stroke-width="4" fill="url(#glass)">
+    <circle cx="120" cy="271" r="20"/>
+    <circle cx="120" cy="389" r="20"/>
+  </g>
+  <g fill="#c6eee2" opacity=".8">
+    <ellipse cx="113" cy="264" rx="7" ry="4" transform="rotate(-35 113 264)"/>
+    <ellipse cx="113" cy="382" rx="7" ry="4" transform="rotate(-35 113 382)"/>
+  </g>
+  <g fill="#f3d9b8">
+    <circle cx="88" cy="271" r="3"/><circle cx="152" cy="271" r="3"/>
+    <circle cx="120" cy="239" r="3"/><circle cx="120" cy="303" r="3"/>
+    <circle cx="88" cy="389" r="3"/><circle cx="152" cy="389" r="3"/>
+    <circle cx="120" cy="357" r="3"/><circle cx="120" cy="421" r="3"/>
+  </g>
+</svg>

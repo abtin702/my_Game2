@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="540" viewBox="0 0 960 540">
+<defs>
+ <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#293e50"/><stop offset="1" stop-color="#779797"/></linearGradient>
+ <linearGradient id="floor" x2="0" y2="1"><stop stop-color="#708888"/><stop offset="1" stop-color="#45595f"/></linearGradient>
+</defs>
+<path d="M0 0H960V540H0Z" fill="url(#sky)"/>
+<path d="M0 0H960L565 157H395Z" fill="#435b65"/>
+<path d="M0 0L395 157V202L0 540Z M960 0L565 157V202L960 540Z" fill="#536f79"/>
+<path d="M0 540L395 195H565L960 540Z" fill="url(#floor)"/>
+<path d="M395 157H565V202H395Z" fill="#394e57" stroke="#263b46" stroke-width="4"/>
+<path d="M450 197V163Q480 149 510 163V197Z" fill="#233943" stroke="#829c9c" stroke-width="4"/>
+<path d="M466 163V195M480 160V195M494 163V195" stroke="#739091" stroke-width="3"/>
+<path d="M0 48L395 165M960 48L565 165" stroke="#779096" stroke-width="4"/>
+</svg></svg>

@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="360" viewBox="0 0 360 360">
+  <defs>
+    <linearGradient id="stone" x2=".8" y2="1"><stop stop-color="#dfceb0"/><stop offset="1" stop-color="#82958c"/></linearGradient>
+    <linearGradient id="copper" x2=".8" y2="1"><stop stop-color="#9fbeaa"/><stop offset=".5" stop-color="#628e83"/><stop offset="1" stop-color="#416c70"/></linearGradient>
+    <linearGradient id="window" x2=".8" y2="1"><stop stop-color="#bad8c5"/><stop offset="1" stop-color="#375f70"/></linearGradient>
+  </defs>
+  <path d="M22 349 H331 L343 337 V176 L315 162 25 174Z" fill="#627b75"/>
+  <path d="M23 171 H310 V344 H23Z" fill="url(#stone)" stroke="#667f77" stroke-width="4"/>
+  <path d="M310 171 L342 184 V332 L310 344Z" fill="#788d81"/>
+  <path d="M54 162 Q62 70 166 48 Q274 69 285 162Z" fill="url(#copper)" stroke="#56766e" stroke-width="5"/>
+  <path d="M166 50 Q119 87 108 161 M166 50 Q204 86 220 161 M166 50 V162 M69 138 Q164 119 271 138" fill="none" stroke="#759e8c" stroke-width="4"/>
+  <path d="M153 48 L154 29 179 29 180 48Z" fill="#78998a"/>
+  <path d="M149 30 Q165 8 184 30Z" fill="#668a7e" stroke="#56776d" stroke-width="3"/>
+  <path d="M19 157 H315 V178 H19Z" fill="#a2ad96" stroke="#677d74" stroke-width="4"/>
+  <path d="M25 242 H310 M25 300 H310" stroke="#8c9c89" stroke-width="6"/>
+  <g fill="url(#window)" stroke="#786f58" stroke-width="6">
+    <circle cx="65" cy="210" r="20"/><circle cx="122" cy="210" r="20"/>
+    <circle cx="179" cy="210" r="20"/><circle cx="236" cy="210" r="20"/><circle cx="282" cy="210" r="15"/>
+    <rect x="44" y="254" width="39" height="35" rx="8"/><rect x="103" y="254" width="39" height="35" rx="8"/>
+    <rect x="164" y="254" width="39" height="35" rx="8"/><rect x="223" y="254" width="39" height="35" rx="8"/>
+  </g>
+  <path d="M140 344 V316 Q165 293 190 316 V344Z" fill="#466f74" stroke="#6b705d" stroke-width="5"/>
+  <path d="M165 309 V343" stroke="#91aaa0" stroke-width="3"/>
+  <path d="M31 183 V334 M302 183 V334" stroke="#6a8a7a" stroke-width="7"/>
+</svg>

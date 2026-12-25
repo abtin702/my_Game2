@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="220" height="240" viewBox="0 0 220 240">
+  <defs>
+    <linearGradient id="red" x2=".7" y2="1"><stop stop-color="#ff8670"/><stop offset=".48" stop-color="#e45b47"/><stop offset="1" stop-color="#ae382f"/></linearGradient>
+    <linearGradient id="shirt" x2=".7" y2="1"><stop stop-color="#a8d7e8"/><stop offset=".55" stop-color="#6aa8c3"/><stop offset="1" stop-color="#497c9d"/></linearGradient>
+    <linearGradient id="eyes" x2=".4" y2="1"><stop stop-color="#fff5c3"/><stop offset="1" stop-color="#e0c779"/></linearGradient>
+  </defs>
+  <ellipse cx="110" cy="230" rx="83" ry="8" fill="#343d37" opacity=".32"/>
+  <!-- Short legs and shoes -->
+  <path d="M75 178 Q70 198 65 212 L83 218 Q91 198 98 181 M124 181 Q131 199 139 218 L156 211 Q148 197 145 177" fill="url(#red)" stroke="#983b32" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M65 210 Q54 211 48 222 Q55 231 83 224 L87 216Z M155 210 Q169 212 174 223 Q163 231 138 224 L134 216Z" fill="#92382f" stroke="#74372e" stroke-width="4"/>
+  <path d="M63 155 Q110 167 157 155 L153 188 Q138 197 119 188 L110 181 100 190 Q80 195 66 187Z" fill="#795585" stroke="#563d62" stroke-width="4"/>
+  <path d="M63 156 Q110 170 157 156 L156 169 Q110 182 64 169Z" fill="#473a43"/>
+  <rect x="101" y="165" width="19" height="10" rx="3" fill="#e2bb69" stroke="#916841" stroke-width="2"/>
+  <!-- Arms and broad pincers -->
+  <path d="M68 120 Q46 119 34 94 M152 120 Q174 119 187 94" fill="none" stroke="#a53b31" stroke-width="17" stroke-linecap="round"/>
+  <path d="M68 120 Q46 119 34 94 M152 120 Q174 119 187 94" fill="none" stroke="#e7604c" stroke-width="10" stroke-linecap="round"/>
+  <path d="M37 111 C13 116 1 98 3 80 Q4 61 19 48 Q18 66 28 76 Q40 66 42 51 C59 64 59 86 49 101 Q44 109 37 111Z" fill="url(#red)" stroke="#96382e" stroke-width="5"/>
+  <path d="M183 111 C207 116 219 98 217 80 Q216 61 201 48 Q202 66 192 76 Q180 66 178 51 C161 64 161 86 171 101 Q176 109 183 111Z" fill="url(#red)" stroke="#96382e" stroke-width="5"/>
+  <path d="M10 82 Q10 67 18 58 M210 82 Q210 67 202 58" fill="none" stroke="#ff9d79" stroke-width="4" stroke-linecap="round"/>
+  <!-- Rounded shirt and open collar -->
+  <path d="M62 112 Q76 105 88 107 Q110 116 132 107 Q148 106 159 115 L154 137 Q157 154 148 161 Q110 176 72 161 Q62 155 66 138Z" fill="url(#shirt)" stroke="#456e88" stroke-width="5"/>
+  <path d="M77 110 L100 127 110 117 120 127 144 110 Q128 109 110 115Z" fill="#c1dfeb" stroke="#527c96" stroke-width="3"/>
+  <path d="M110 128 V158 M72 139 Q80 143 91 142 L90 153 Q82 157 74 152Z" fill="none" stroke="#53829e" stroke-width="3"/>
+  <g fill="#d0e6ea"><circle cx="113" cy="136" r="2"/><circle cx="113" cy="149" r="2"/></g>
+  <!-- Eyestalks and wide red face -->
+  <path d="M86 89 Q76 59 82 30 M131 89 Q144 57 137 29" fill="none" stroke="#96372e" stroke-width="19" stroke-linecap="round"/>
+  <path d="M86 89 Q76 59 82 30 M131 89 Q144 57 137 29" fill="none" stroke="#e65e49" stroke-width="11" stroke-linecap="round"/>
+  <path d="M57 99 Q58 86 77 80 Q105 72 140 80 Q159 86 163 99 Q165 111 149 119 Q111 132 72 119 Q58 112 57 99Z" fill="url(#red)" stroke="#96382f" stroke-width="5"/>
+  <ellipse cx="82" cy="26" rx="15" ry="22" fill="url(#eyes)" stroke="#914232" stroke-width="4"/>
+  <ellipse cx="138" cy="25" rx="15" ry="22" fill="url(#eyes)" stroke="#914232" stroke-width="4"/>
+  <g fill="#343c29"><ellipse cx="86" cy="28" rx="5" ry="10"/><ellipse cx="134" cy="28" rx="5" ry="10"/></g>
+  <path d="M68 9 Q82 1 96 8 M124 8 Q138 0 152 8" fill="none" stroke="#763d30" stroke-width="5" stroke-linecap="round"/>
+  <path d="M68 100 Q108 119 152 98 Q140 122 110 124 Q82 123 68 100Z" fill="#74352d" stroke="#903b31" stroke-width="3"/>
+  <path d="M79 105 Q110 117 141 104 L134 113 Q109 123 87 113Z" fill="#f3dc9c"/>
+  <path d="M96 111 L96 117 M109 114 V120 M122 111 L122 117" stroke="#a78250" stroke-width="2"/>
+  <ellipse cx="110" cy="96" rx="16" ry="10" fill="url(#red)" stroke="#a34132" stroke-width="3"/>
+  <path d="M61 97 Q69 89 78 94 M143 94 Q153 89 160 97" fill="none" stroke="#b74737" stroke-width="3" stroke-linecap="round"/>
+</svg>

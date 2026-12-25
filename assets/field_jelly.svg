@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="160" height="190" viewBox="0 0 160 190">
+  <defs><radialGradient id="j" cx=".35" cy=".2" r=".9"><stop stop-color="#ffdfef"/><stop offset=".45" stop-color="#db9acb"/><stop offset="1" stop-color="#8f6ab3"/></radialGradient></defs>
+  <g fill="none" stroke-linecap="round">
+    <path d="M45 95 Q31 121 49 146 T43 178 M65 99 Q83 119 65 139 T72 182 M92 98 Q77 123 94 145 T99 177 M115 94 Q130 116 112 139 T124 165" stroke="#bf8dc8" stroke-width="7"/>
+    <path d="M45 95 Q31 121 49 146 T43 178 M65 99 Q83 119 65 139 T72 182 M92 98 Q77 123 94 145 T99 177" stroke="#f4bce2" stroke-width="2"/>
+  </g>
+  <path d="M15 88 Q18 18 79 14 Q140 17 145 88 Q132 111 112 96 Q99 112 81 99 Q62 113 48 98 Q29 109 15 88Z" fill="url(#j)" stroke="#a978b2" stroke-width="4"/>
+  <path d="M27 72 Q32 33 70 27" fill="none" stroke="#ffe0ec" stroke-width="8" stroke-linecap="round" opacity=".8"/>
+  <path d="M20 88 Q78 101 141 88" fill="none" stroke="#f2bbde" stroke-width="5"/>
+  <g fill="#ffd7eb" opacity=".75"><circle cx="92" cy="36" r="4"/><circle cx="116" cy="56" r="5"/><circle cx="56" cy="54" r="3"/></g>
+</svg>
